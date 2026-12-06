@@ -100,7 +100,7 @@ class ToolSoundSequence:
 class ToolMidiMixer(Plugin):
     author = "SuperScript"
     name = "库-MIDI播放器"
-    version = (0, 2, 7)
+    version = (0, 2, 9)
     midi_seqs: ClassVar[dict[str, ToolSoundSequence]] = {}
     playsound_threads: ClassVar[dict[int, utils.createThread]] = {}
     _id_counter = 0
@@ -169,7 +169,7 @@ class ToolMidiMixer(Plugin):
             seq = name_or_seq
         else:
             seq = self.midi_seqs[name_or_seq]
-        scmd = self.game_ctrl.sendwocmd
+        scmd = self.game_ctrl.sendaicmd
         for instrument, vol, pitch, delay in seq:
             time.sleep(delay / 20)
             scmd(
@@ -199,7 +199,7 @@ class ToolMidiMixer(Plugin):
             seq = name_or_seq
         else:
             seq = self.midi_seqs[name_or_seq]
-        scmd = self.game_ctrl.sendwocmd
+        scmd = self.game_ctrl.sendaicmd
         try:
             for instrument, vol, pitch, delay in seq:
                 time.sleep(delay / 20)
